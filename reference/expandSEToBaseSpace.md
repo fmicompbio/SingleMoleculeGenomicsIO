@@ -100,12 +100,12 @@ se <- readModBam(bamfiles = modbamfile, regions = "chr1:6940000-6955000",
 
 #> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [2ms]
 #> ℹ finding unique genomic positions...
-#> ✔ finding unique genomic positions... [49ms]
+#> ✔ finding unique genomic positions... [86ms]
 #> 
 #> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [2ms]
 
 #> ℹ collapsed 11300 positions to 4772 unique ones
-#> ✔ collapsed 11300 positions to 4772 unique ones [407ms]
+#> ✔ collapsed 11300 positions to 4772 unique ones [486ms]
 #> 
 #> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [2ms]
 

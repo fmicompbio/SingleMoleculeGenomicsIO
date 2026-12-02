@@ -18,7 +18,7 @@ filterPositions(
   regions = NULL,
   seqinfo = NULL,
   assayNameAmbig = "Nvalid",
-  assayNameNA = "mod_prob"
+  assayNameNA = getReadLevelAssayNames(se)[1]
 )
 ```
 
@@ -90,7 +90,8 @@ filterPositions(
 
   A character scalar indicating the assay to use as the basis for
   filtering out positions with NA values across all reads. This should
-  be a read level assay.
+  be a read level assay, or `NULL` if no read level assay exists or no
+  such filtering should be performed.
 
 ## Value
 

@@ -128,13 +128,13 @@ se <- readModBam(bamfiles = modbamfiles,
                  BPPARAM = SerialParam())
 #> ℹ extracting base modifications from modBAM files
 #> ℹ finding unique genomic positions...
-#> ✔ finding unique genomic positions... [75ms]
+#> ✔ finding unique genomic positions... [59ms]
 #> 
 #> ℹ collapsed 17739 positions to 7967 unique ones
-#> ✔ collapsed 17739 positions to 7967 unique ones [27ms]
+#> ✔ collapsed 17739 positions to 7967 unique ones [20ms]
 #> 
 #> ℹ extracting sequence contexts
-#> ✔ extracting sequence contexts [493ms]
+#> ✔ extracting sequence contexts [578ms]
 #> 
 se
 #> class: RangedSummarizedExperiment 
@@ -561,10 +561,10 @@ se_summary2 <- readModBam(bamfiles = modbamfiles,
 #> ℹ extracting base modifications from modBAM files
 #> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 #> ℹ finding unique genomic positions...
-#> ✔ finding unique genomic positions... [43ms]
+#> ✔ finding unique genomic positions... [26ms]
 #> 
 #> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]ℹ collapsed 11211 positions to 7967 unique ones
-#> ✔ collapsed 11211 positions to 7967 unique ones [76ms]
+#> ✔ collapsed 11211 positions to 7967 unique ones [56ms]
 #> 
 #> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 se_summary2
@@ -666,10 +666,10 @@ se_sample <- readModBam(bamfiles = modbamfiles,
 #> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]ℹ removed 1165 unaligned (e.g. soft-masked) of 20091 called bases
 #> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]ℹ read 7 alignments
 #> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]ℹ finding unique genomic positions...
-#> ✔ finding unique genomic positions... [89ms]
+#> ✔ finding unique genomic positions... [29ms]
 #> 
 #> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]ℹ collapsed 31912 positions to 7238 unique ones
-#> ✔ collapsed 31912 positions to 7238 unique ones [402ms]
+#> ✔ collapsed 31912 positions to 7238 unique ones [232ms]
 #> 
 #> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 se_sample$n_reads
@@ -1110,7 +1110,7 @@ res
 #>                                                                                infile
 #> 1 /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_1_10reads.bam
 #>                                                                             outfile
-#> 1 /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T//RtmpoAJqYb/filee37b473e0709.bam
+#> 1 /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T//Rtmprr9NLe/filebc433b178468.bam
 #>   total retained filtered_unmapped filtered_secondary filtered_supplementary
 #> 1    10        8                 0                  0                      0
 #>   filtered_minReadLength filtered_minAlignedLength filtered_minAlignedFraction
@@ -1326,7 +1326,7 @@ sp
 sessioninfo::session_info()
 #> ─ Session info ───────────────────────────────────────────────────────────────
 #>  setting  value
-#>  version  R Under development (unstable) (2026-11-25 r90991)
+#>  version  R Under development (unstable) (2026-12-01 r91019)
 #>  os       macOS Tahoe 26.7.2
 #>  system   aarch64, darwin23
 #>  ui       X11
@@ -1334,7 +1334,7 @@ sessioninfo::session_info()
 #>  collate  en_US.UTF-8
 #>  ctype    en_US.UTF-8
 #>  tz       UTC
-#>  date     2026-11-26
+#>  date     2026-12-02
 #>  pandoc   3.8.3 @ /usr/local/bin/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -1346,12 +1346,12 @@ sessioninfo::session_info()
 #>  BiocGenerics             * 0.61.0     2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
 #>  BiocIO                     1.25.0     2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
 #>  BiocParallel             * 1.49.0     2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
-#>  Biostrings               * 2.81.9     2026-09-05 [1] https://bioc.r-universe.dev (R 4.6.1)
+#>  Biostrings               * 2.83.1     2026-11-25 [1] Bioconductor 3.25 (R 4.7.0)
 #>  bitops                     1.1-0      2026-07-30 [1] CRAN (R 4.6.1)
 #>  BSgenome                   1.81.1     2026-07-28 [1] https://bioc.r-universe.dev (R 4.6.1)
 #>  bslib                      0.12.0     2026-08-04 [1] CRAN (R 4.6.1)
 #>  cachem                     1.1.0      2024-05-16 [1] CRAN (R 4.6.0)
-#>  cigarillo                  1.3.1      2026-07-13 [1] https://bioc.r-universe.dev (R 4.6.1)
+#>  cigarillo                  1.5.0      2026-11-25 [1] Bioconductor 3.25 (R 4.7.0)
 #>  cli                        3.6.6      2026-04-09 [1] CRAN (R 4.6.0)
 #>  codetools                  0.2-20     2024-03-31 [2] CRAN (R 4.7.0)
 #>  crayon                     1.5.3      2024-06-20 [1] CRAN (R 4.6.0)
@@ -1410,7 +1410,7 @@ sessioninfo::session_info()
 #>  scales                     1.4.0      2025-04-24 [1] CRAN (R 4.6.0)
 #>  Seqinfo                  * 1.5.0      2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
 #>  sessioninfo                1.2.4      2026-06-04 [1] CRAN (R 4.6.0)
-#>  SingleMoleculeGenomicsIO * 0.1.10     2026-11-26 [1] Bioconductor
+#>  SingleMoleculeGenomicsIO * 0.1.10     2026-12-02 [1] Bioconductor
 #>  SparseArray              * 1.15.0     2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
 #>  SummarizedExperiment     * 1.45.0     2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
 #>  systemfonts                1.3.4      2026-11-21 [1] RSPM (R 4.7.0)
@@ -1420,7 +1420,7 @@ sessioninfo::session_info()
 #>  tidyselect                 1.2.1      2024-03-11 [1] CRAN (R 4.6.0)
 #>  vctrs                      0.7.3      2026-04-11 [1] CRAN (R 4.6.0)
 #>  withr                      3.0.3      2026-06-19 [1] CRAN (R 4.6.0)
-#>  xfun                       0.62       2026-10-16 [1] RSPM (R 4.6.0)
+#>  xfun                       0.63       2026-11-30 [1] RSPM (R 4.7.0)
 #>  XML                        3.99-0.25  2026-09-27 [1] RSPM (R 4.6.0)
 #>  XVector                  * 0.55.0     2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
 #>  yaml                       2.3.12     2025-12-10 [1] CRAN (R 4.6.0)

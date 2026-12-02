@@ -188,8 +188,8 @@ res
 #> 1 /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_1_10reads.bam
 #> 2 /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_2_10reads.bam
 #>                                                                             outfile
-#> 1  /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T//RtmpzGBfEc/filedbb215bfcf2.bam
-#> 2 /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T//RtmpzGBfEc/filedbb23e3b7490.bam
+#> 1 /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T//RtmpnGJW0H/fileb4cf55754c40.bam
+#> 2  /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T//RtmpnGJW0H/fileb4cf7e12995.bam
 #>   total retained filtered_unmapped filtered_secondary filtered_supplementary
 #> 1    10        6                 0                  0                      0
 #> 2    10        7                 0                  0                      0
