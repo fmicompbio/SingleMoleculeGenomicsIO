@@ -14,7 +14,7 @@ filterPositions(
   regions = NULL,
   seqinfo = NULL,
   assayNameAmbig = "Nvalid",
-  assayNameNA = "mod_prob"
+  assayNameNA = getReadLevelAssayNames(se)[1]
 )
 }
 \arguments{
@@ -62,7 +62,8 @@ sum in this assay is retained.}
 
 \item{assayNameNA}{A character scalar indicating the assay to use as the
 basis for filtering out positions with NA values across all reads.
-This should be a read level assay.}
+This should be a read level assay, or \code{NULL} if no read level assay
+exists or no such filtering should be performed.}
 }
 \value{
 A filtered \code{SummarizedExperiment}.

@@ -229,7 +229,8 @@
 #'     sum in this assay is retained.
 #' @param assayNameNA A character scalar indicating the assay to use as the
 #'     basis for filtering out positions with NA values across all reads.
-#'     This should be a read level assay.
+#'     This should be a read level assay, or \code{NULL} if no read level assay
+#'     exists or no such filtering should be performed.
 #'
 #' @author Charlotte Soneson
 #' @export
@@ -262,7 +263,7 @@ filterPositions <- function(se,
                             regions = NULL,
                             seqinfo = NULL,
                             assayNameAmbig = "Nvalid",
-                            assayNameNA = "mod_prob") {
+                            assayNameNA = getReadLevelAssayNames(se)[1]) {
     .assertVector(x = se, type = "SummarizedExperiment")
     .assertVector(x = filters, type = "character",
                   validValues = c("sequenceContext", "coverage",
@@ -270,7 +271,7 @@ filterPositions <- function(se,
                                   "regions"))
     .assertScalar(x = assayNameNA, type = "character",
                   validValues = getReadLevelAssayNames(se),
-                  allowNULL = TRUE)
+                  allowNULL = !("all.na" %in% filters))
     if (is.null(seqinfo)) {
         seqinfo <- seqinfo(se)
     }
