@@ -59,7 +59,11 @@ extractColDataColumns <- function(
         readInfo <- data.frame(
             sample = rep(names(readsBySample), pmax(nReadsPerSample, 1L)),
             read = unlist(lapply(readsBySample, function(x) {
-                x %||% NA
+                if (length(x) == 0) {
+                    NA
+                } else {
+                    x
+                }
             }))
         )
     } else {

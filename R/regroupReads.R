@@ -115,7 +115,7 @@ regroupReads <- function(se, readGroups, prune = TRUE) {
         df <- make_zero_col_DFrame(nrow = nrow(se))
         for (nm in names(mat)) {
             tmp <- mat[[nm]]
-            if (!is.null(colnames(tmp))) {
+            if (length(colnames(tmp)) != 0) {
                 colnames(tmp) <- paste0(nm, "-", colnames(tmp))
             }
             df[[nm]] <- tmp
@@ -132,7 +132,7 @@ regroupReads <- function(se, readGroups, prune = TRUE) {
                 lapply(setNames(names(readGroups), names(readGroups)),
                        function(nm) {
                            tmp2 <- tmp[readGroups[[nm]], , drop = FALSE]
-                           if (!is.null(rownames(tmp2))) {
+                           if (length(rownames(tmp2)) != 0) {
                                rownames(tmp2) <- paste0(nm, "-", rownames(tmp2))
                            }
                            tmp2
@@ -142,7 +142,7 @@ regroupReads <- function(se, readGroups, prune = TRUE) {
             cdata[[rlc]] <- lapply(setNames(names(readGroups), names(readGroups)),
                                    function(nm) {
                                        tmp2 <- irl[readGroups[[nm]]]
-                                       if (!is.null(names(tmp2))) {
+                                       if (length(names(tmp2)) != 0) {
                                            names(tmp2) <- paste0(nm, "-", names(tmp2))
                                        }
                                        tmp2
