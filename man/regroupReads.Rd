@@ -5,9 +5,9 @@
 \alias{regroupReadsByColData}
 \title{Regroup reads}
 \usage{
-regroupReads(se, readGroups)
+regroupReads(se, readGroups, prune = TRUE)
 
-regroupReadsByColData(se, colNames, withinSample = FALSE)
+regroupReadsByColData(se, colNames, withinSample = FALSE, prune = TRUE)
 }
 \arguments{
 \item{se}{A \code{\link[SummarizedExperiment]{SummarizedExperiment}} object,
@@ -16,6 +16,9 @@ columns samples. The object should have at least one read-level assay.}
 
 \item{readGroups}{A named list, where each element corresponds to a new
 group of reads (a "sample").}
+
+\item{prune}{A logical scalar indicating whether or not to remove empty
+groups.}
 
 \item{colNames}{A character vector corresponding to the names of annotation
 (\code{colData}) columns, the combination of which represent the
