@@ -55,6 +55,7 @@
 #' lapply(assay(sere, "mod_prob"), ncol)
 #'
 #' @importFrom S4Vectors metadata make_zero_col_DFrame
+#' @importFrom IRanges IRangesList
 #' @importFrom SummarizedExperiment assayNames assay colData
 #' @importFrom cli cli_abort cli_warn
 #' @importFrom stats setNames
@@ -138,14 +139,19 @@ regroupReads <- function(se, readGroups, prune = TRUE) {
                        }))
         } else if (is(colData(se)[[rlc]][[1]], "IRangesList")) {
             irl <- do.call(c, unname(colData(se)[[rlc]]))
-            cdata[[rlc]] <- lapply(setNames(names(readGroups), names(readGroups)),
-                                   function(nm) {
-                                       tmp2 <- irl[readGroups[[nm]]]
-                                       if (length(names(tmp2)) != 0) {
-                                           names(tmp2) <- paste0(nm, "-", names(tmp2))
-                                       }
-                                       tmp2
-                                   })
+            cdata[[rlc]] <- lapply(
+                setNames(names(readGroups), names(readGroups)),
+                function(nm) {
+                    if (identical(length(readGroups[[nm]]), 0L)) {
+                        tmp2 <- setNames(list(IRangesList()), nm)
+                    } else {
+                        tmp2 <- irl[readGroups[[nm]]]
+                        if (length(names(tmp2)) != 0) {
+                            names(tmp2) <- paste0(nm, "-", names(tmp2))
+                        }
+                    }
+                    tmp2
+                })
         }
     }
 
@@ -200,7 +206,7 @@ regroupReadsByColData <- function(se, colNames, withinSample = FALSE,
     if (withinSample) {
         readGroups <- split(x = readInfo$read,
                             f = apply(readInfo[, c("sample",
-                                                   make.names(colNames)), drop = FALSE],
+                                                       make.names(colNames)), drop = FALSE],
                                       1, paste, collapse = "-"))
     } else {
         readGroups <- split(x = readInfo$read,
