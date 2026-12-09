@@ -9,6 +9,7 @@ test_that("extractColDataColumns works", {
         se <- addReadStats(se, name = "QC", BPPARAM = BiocParallel::SerialParam())
     })
 
+    # argument checks
     expect_error(extractColDataColumns(se = 1, colNames = "modbase"),
                  ".se. must be of class .SummarizedExperiment.")
     expect_error(extractColDataColumns(se = se, colNames = 1),
@@ -34,6 +35,7 @@ test_that("extractColDataColumns works", {
     expect_error(extractColDataColumns(se = se, colNames = "QC"),
                  "is not atomic")
 
+    # expected results: align with read
     df <- extractColDataColumns(se = se,
                                 colNames = c("modbase", "readInfo:ref_strand"),
                                 alignWith = "read")
@@ -53,6 +55,7 @@ test_that("extractColDataColumns works", {
                      unname(unlist(lapply(SummarizedExperiment::assay(se, "mod_prob"),
                                           colnames))))
 
+    # expected results: align with sample
     df <- extractColDataColumns(se = se,
                                 colNames = "modbase",
                                 alignWith = "sample")
@@ -61,4 +64,41 @@ test_that("extractColDataColumns works", {
     expect_identical(dim(df), c(2L, 2L))
     expect_identical(df$sample, colnames(se))
     expect_identical(df$modbase, unname(se$modbase))
+
+    # expected results: prune empty sample
+    se0 <- subsetReads(se = se, reads = character(0), prune = FALSE) # no reads
+    df <- extractColDataColumns(se = se0, colNames = "sample", alignWith = "read")
+    expect_s3_class(df, "data.frame")
+    expect_named(df, c("sample", "read"))
+    expect_identical(dim(df), c(2L, 2L))
+    expect_identical(df$sample, colnames(se))
+    expect_identical(df$read, rep(NA_character_, 2L))
+
+    # expected results: readInfo column without reads
+    df <- extractColDataColumns(se = se0, colNames = "readInfo:ref_strand")
+    expect_s3_class(df, "data.frame")
+    expect_named(df, c("sample", "read", "readInfo.ref_strand"))
+    expect_identical(dim(df), c(2L, 3L))
+    expect_identical(df$sample, colnames(se))
+    expect_identical(df$read, rep(NA_character_, 2L))
+    expect_identical(df$readInfo.ref_strand, rep(NA, 2L))
+
+    # expected results: one sample without reads, simple colData column
+    se0 <- subsetReads(se = se, reads = colnames(assay(se)[[1]]), prune = FALSE) # no reads in s2
+    df <- extractColDataColumns(se = se0, colNames = c("sample", "modbase"), alignWith = "read")
+    expect_s3_class(df, "data.frame")
+    expect_named(df, c("sample", "read", "modbase"))
+    expect_identical(dim(df), c(11L, 3L))
+    expect_identical(df$sample, rep(colnames(se), c(10L, 1L)))
+    expect_identical(df$read, c(colnames(assay(se)[[1]]), NA_character_))
+    expect_identical(df$modbase, rep("a", 11L))
+
+    # expected results: one sample without reads, nested readInfo column
+    df <- extractColDataColumns(se = se0, colNames = "readInfo:ref_strand")
+    expect_s3_class(df, "data.frame")
+    expect_named(df, c("sample", "read", "readInfo.ref_strand"))
+    expect_identical(dim(df), c(11L, 3L))
+    expect_identical(df$sample, rep(colnames(se), c(10L, 1L)))
+    expect_identical(df$read, c(colnames(assay(se)[[1]]), NA_character_))
+    expect_identical(df$readInfo.ref_strand, c(se$readInfo$s1$ref_strand, NA))
 })
