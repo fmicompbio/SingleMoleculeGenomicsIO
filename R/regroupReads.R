@@ -204,13 +204,16 @@ regroupReadsByColData <- function(se, colNames, withinSample = FALSE,
 
     # generate read groups
     if (withinSample) {
-        readGroups <- split(x = readInfo$read,
-                            f = apply(readInfo[, c("sample",
+        keep <- rowSums(!is.na(readInfo[, c("sample",
+                                            make.names(colNames)), drop = FALSE])) > 0
+        readGroups <- split(x = readInfo[keep, "read"],
+                            f = apply(readInfo[keep, c("sample",
                                                        make.names(colNames)), drop = FALSE],
                                       1, paste, collapse = "-"))
     } else {
-        readGroups <- split(x = readInfo$read,
-                            f = apply(readInfo[, make.names(colNames), drop = FALSE],
+        keep <- rowSums(!is.na(readInfo[, make.names(colNames), drop = FALSE])) > 0
+        readGroups <- split(x = readInfo[keep, "read"],
+                            f = apply(readInfo[keep, make.names(colNames), drop = FALSE],
                                       1, paste, collapse = "-"))
     }
     regroupReads(se = se, readGroups = lapply(readGroups, function(x) x[!is.na(x)]),
