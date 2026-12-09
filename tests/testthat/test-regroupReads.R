@@ -105,11 +105,60 @@ test_that("read regrouping works", {
     expect_error(regroupReads(se2, readGroups = groups),
                  "does not contain any read-level assays")
 
-    # empty sample
+    # group with non-existing reads
     expect_warning({
-        sere2 <- regroupReads(se, readGroups = c(groups, list(g4 = "missing")))
+        sere2a <- regroupReads(se, readGroups = c(groups, list(g4 = "missing")),
+                               prune = TRUE)
     }, "The following reads were not found")
-    expect_identical(sere, sere2)
+    expect_warning({
+        sere2b <- regroupReads(se, readGroups = c(groups, list(g4 = "missing")),
+                               prune = FALSE)
+    }, "The following reads were not found")
+    expect_identical(sere, sere2a)
+    expect_identical(sere[, 1:3], sere2b[, 1:3])
+    expect_identical(colnames(sere2b), c(names(groups), "g4"))
+    expect_identical(dim(assay(sere2b, "mod_prob")[["g4"]]), c(nrow(se), 0L))
+
+    # empty sample (no reads)
+    se0 <- subsetReads(se = se, reads = character(0), prune = FALSE) # no reads
+    se0$group <- "g1"
+    sere1 <- regroupReadsByColData(se0, colNames = "group",
+                                   withinSample = FALSE, prune = FALSE)
+    expect_identical(dim(sere1), c(nrow(se0), 1L))
+    sere2 <- regroupReadsByColData(se0, colNames = "group",
+                                   withinSample = FALSE, prune = TRUE)
+    expect_identical(dim(sere2), c(nrow(se0), 0L))
+    sere3 <- regroupReadsByColData(se0, colNames = "readInfo:ref_strand",
+                                   withinSample = FALSE, prune = FALSE)
+    expect_identical(dim(sere3), c(nrow(se0), 0L))
+    sere4 <- regroupReadsByColData(se0, colNames = "readInfo:ref_strand",
+                                   withinSample = TRUE, prune = FALSE)
+    expect_identical(dim(sere4), c(nrow(se0), 2L))
+
+    # one sample without reads
+    se0 <- subsetReads(se = se, reads = colnames(assay(se)[[2]]), prune = FALSE) # no reads in s1
+    se0$group <- se0$sample
+    sere1 <- regroupReadsByColData(se0, colNames = "group",
+                                   withinSample = FALSE, prune = FALSE)
+    expect_identical(dim(sere1), c(nrow(se0), 2L))
+    sere2 <- regroupReadsByColData(se0, colNames = "group",
+                                   withinSample = FALSE, prune = TRUE)
+    expect_identical(dim(sere2), c(nrow(se0), 1L))
+    sere3 <- regroupReadsByColData(se0, colNames = "readInfo:ref_strand",
+                                   withinSample = FALSE, prune = FALSE)
+    expect_identical(paste0("--", rownames(se0$readInfo$s2)[se0$readInfo$s2$ref_strand == "-"]),
+                     colnames(assay(sere3)[["-"]]))
+    expect_identical(paste0("+-", rownames(se0$readInfo$s2)[se0$readInfo$s2$ref_strand == "+"]),
+                     colnames(assay(sere3)[["+"]]))
+    expect_identical(dim(sere3), c(nrow(se0), 2L))
+    sere4 <- regroupReadsByColData(se0, colNames = "readInfo:ref_strand",
+                                   withinSample = TRUE, prune = FALSE)
+    expect_identical(dim(sere4), c(nrow(se0), 3L))
+    expect_identical(ncol(assay(sere4)[["s1-NA"]]), 0L)
+    expect_identical(paste0("s2---", rownames(se0$readInfo$s2)[se0$readInfo$s2$ref_strand == "-"]),
+                     colnames(assay(sere4)[["s2--"]]))
+    expect_identical(paste0("s2-+-", rownames(se0$readInfo$s2)[se0$readInfo$s2$ref_strand == "+"]),
+                     colnames(assay(sere4)[["s2-+"]]))
 
     # inconsistent modbase
     se2 <- se
@@ -236,4 +285,19 @@ test_that("read regrouping works", {
     expect_identical(colnames(sere2), c("G--g1", "GT-g1"))
     expect_identical(nnavals(assay(sere1, "mod_prob")[[1]]),
                      nnavals(assay(sere2, "mod_prob")[[1]]))
+
+    # prune argument
+    sere1 <- regroupReads(se = se, readGroups = groups, prune = TRUE)
+    sere2 <- regroupReads(se = se,
+                          readGroups = c(groups[1:2], list(g3 = character(0))),
+                          prune = FALSE)
+    sere3 <- regroupReads(se = se,
+                          readGroups = c(groups[1:2], list(g3 = character(0))),
+                          prune = TRUE)
+    expect_identical(dim(sere1), dim(sere2))
+    expect_identical(dim(sere1), dim(sere3) + c(0L, 1L))
+    expect_identical(vapply(assay(sere1), ncol, integer(1)), lengths(groups))
+    expect_identical(vapply(assay(sere2), ncol, integer(1)),
+                     c(lengths(groups)[1:2], g3 = 0L))
+    expect_identical(vapply(assay(sere3), ncol, integer(1)), lengths(groups)[1:2])
 })
