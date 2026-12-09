@@ -98,8 +98,7 @@ regroupReads <- function(se, readGroups, prune = TRUE) {
         if (any(lengths(modbase) > 1)) {
             cli_abort("Some read groups correspond to reads with different modbases")
         }
-        modbase <- modifyList(modbase,
-                              lapply(readGroups, function(x) NA_character_))[names(readGroups)]
+        modbase[lengths(modbase) == 0L] <- NA_character_
         cdata <- DataFrame(sample = names(readGroups),
                            modbase = unlist(modbase),
                            n_reads = lengths(readGroups))
