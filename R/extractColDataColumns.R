@@ -60,7 +60,7 @@ extractColDataColumns <- function(
             sample = rep(names(readsBySample), pmax(nReadsPerSample, 1L)),
             read = unlist(lapply(readsBySample, function(x) {
                 if (length(x) == 0) {
-                    NA
+                    NA_character_
                 } else {
                     x
                 }
