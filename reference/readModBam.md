@@ -207,17 +207,17 @@ readModBam(bamfiles = modbamfile, regions = "chr1:6940000-6955000",
            modbase = "a", verbose = TRUE,
            BPPARAM = BiocParallel::SerialParam())
 #> ℹ extracting base modifications from modBAM files
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ finding unique genomic positions...
-#> ✔ finding unique genomic positions... [36ms]
+#> ✔ finding unique genomic positions... [22ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ collapsed 11300 positions to 4772 unique ones
-#> ✔ collapsed 11300 positions to 4772 unique ones [222ms]
+#> ✔ collapsed 11300 positions to 4772 unique ones [145ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> class: RangedSummarizedExperiment 
 #> dim: 4772 1 

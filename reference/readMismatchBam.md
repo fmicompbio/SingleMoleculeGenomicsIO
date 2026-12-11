@@ -243,23 +243,23 @@ se <- readMismatchBam(bamfiles = bamfile, regions = "chr1:6940000-6955000",
 #> ℹ read 184 alignments
 #> ℹ finding positions with NCG
 
-#> ✔ finding positions with NCG [72ms]
+#> ✔ finding positions with NCG [76ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ finding unique genomic positions...
-#> ✔ finding unique genomic positions... [29ms]
+#> ✔ finding unique genomic positions... [25ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ collapsed 50 positions to 38 unique ones
-#> ✔ collapsed 50 positions to 38 unique ones [16ms]
+#> ✔ collapsed 50 positions to 38 unique ones [28ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ extracting sequence contexts
-#> ✔ extracting sequence contexts [203ms]
+#> ✔ extracting sequence contexts [164ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 ```

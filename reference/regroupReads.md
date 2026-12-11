@@ -5,9 +5,9 @@ Regroup reads into new "samples", defined by `readGroups`.
 ## Usage
 
 ``` r
-regroupReads(se, readGroups)
+regroupReads(se, readGroups, prune = TRUE)
 
-regroupReadsByColData(se, colNames, withinSample = FALSE)
+regroupReadsByColData(se, colNames, withinSample = FALSE, prune = TRUE)
 ```
 
 ## Arguments
@@ -25,6 +25,10 @@ regroupReadsByColData(se, colNames, withinSample = FALSE)
 
   A named list, where each element corresponds to a new group of reads
   (a "sample").
+
+- prune:
+
+  A logical scalar indicating whether or not to remove empty groups.
 
 - colNames:
 
@@ -69,46 +73,41 @@ se <- readModBam(bamfiles = modbamfiles, regions = "chr1:6940000-6955000",
                                          pos = c(6940000, 6940500)),
                  BPPARAM = BiocParallel::SerialParam())
 #> ℹ extracting base modifications from modBAM files
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ opening input file /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_1_10reads.bam using 1 thread
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ reading alignments
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
-
-#> ⠙   1 done (74/s) | 14ms
-#> ⠙   1 done (46/s) | 22ms
-#> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ removed 1724 unaligned (e.g. soft-masked) of 13024 called bases
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ read 3 alignments
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ opening input file /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_2_10reads.bam using 1 thread
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ reading alignments
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ removed 320 unaligned (e.g. soft-masked) of 6759 called bases
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ read 2 alignments
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ finding unique genomic positions...
-#> ✔ finding unique genomic positions... [34ms]
+#> ✔ finding unique genomic positions... [27ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 #> ℹ collapsed 17739 positions to 7967 unique ones
-#> ✔ collapsed 17739 positions to 7967 unique ones [241ms]
+#> ✔ collapsed 17739 positions to 7967 unique ones [246ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.001 Mio./s) [1ms]
+#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [3ms]
 
 # number of reads per sample
 lapply(assay(se, "mod_prob"), ncol)
