@@ -57,8 +57,14 @@ extractColDataColumns <- function(
         readsBySample <- getReadNamesBySample(se)
         nReadsPerSample <- lengths(readsBySample)
         readInfo <- data.frame(
-            sample = rep(names(readsBySample), nReadsPerSample),
-            read = unlist(readsBySample)
+            sample = rep(names(readsBySample), pmax(nReadsPerSample, 1L)),
+            read = unlist(lapply(readsBySample, function(x) {
+                if (length(x) == 0) {
+                    NA_character_
+                } else {
+                    x
+                }
+            }))
         )
     } else {
         readInfo <- data.frame(
@@ -87,14 +93,21 @@ extractColDataColumns <- function(
         if (!is.atomic(se[[names(colNamesNested)[i]]][[1]][[colNamesNested[i]]])) {
             cli_abort("The {.var {names(colNamesNested)[i]}:{colNamesNested[i]}} column is not atomic")
         }
-        tmp <- unlist(lapply(se[[names(colNamesNested)[i]]], "[[", colNamesNested[i]))
+        tmp <- unlist(lapply(se[[names(colNamesNested)[i]]],
+                             function(x) {
+                                 if (length(x[[colNamesNested[i]]]) > 0) {
+                                     x[[colNamesNested[i]]]
+                                 } else {
+                                     NA
+                                 }
+                             }))
         readInfo[[make.names(paste0(names(colNamesNested)[i], ":", colNamesNested[i]))]] <- tmp
     }
     for (m in colNamesTopLevel) {
         if (!is.atomic(se[[m]])) {
             cli_abort("The {.var {m}} column is not atomic")
         }
-        readInfo[[make.names(m)]] <- rep(se[[m]], nReadsPerSample)
+        readInfo[[make.names(m)]] <- rep(se[[m]], pmax(nReadsPerSample, 1L))
     }
 
     readInfo

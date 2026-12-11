@@ -7,6 +7,8 @@
 #'     columns samples. The object should have at least one read-level assay.
 #' @param readGroups A named list, where each element corresponds to a new
 #'     group of reads (a "sample").
+#' @param prune A logical scalar indicating whether or not to remove empty
+#'     groups.
 #'
 #' @returns A \code{\link[SummarizedExperiment]{SummarizedExperiment}} object
 #'     with columns corresponding to the names of \code{readGroups}. Only the
@@ -53,14 +55,16 @@
 #' lapply(assay(sere, "mod_prob"), ncol)
 #'
 #' @importFrom S4Vectors metadata make_zero_col_DFrame
+#' @importFrom IRanges IRangesList
 #' @importFrom SummarizedExperiment assayNames assay colData
 #' @importFrom cli cli_abort cli_warn
 #' @importFrom stats setNames
 #'
-regroupReads <- function(se, readGroups) {
+regroupReads <- function(se, readGroups, prune = TRUE) {
     .assertVector(x = se, type = "RangedSummarizedExperiment")
     .assertVector(x = readGroups, type = "list")
     .assertVector(x = names(readGroups), type = "character")
+    .assertScalar(x = prune, type = "logical")
     checkSEValidity(se = se, verbose = FALSE)
 
     # list read-level assays and colData columns
@@ -79,8 +83,11 @@ regroupReads <- function(se, readGroups) {
                         "and will be ignored: {msng}"))
         readGroups <- lapply(readGroups, function(rg) intersect(rg, seReads))
     }
+
     # exclude groups without reads
-    readGroups <- readGroups[lengths(readGroups) > 0]
+    if (prune) {
+        readGroups <- readGroups[lengths(readGroups) > 0]
+    }
 
     # check that the modbase is consistent for each read group if it exists
     if (!is.null(se$modbase)) {
@@ -92,6 +99,7 @@ regroupReads <- function(se, readGroups) {
         if (any(lengths(modbase) > 1)) {
             cli_abort("Some read groups correspond to reads with different modbases")
         }
+        modbase[lengths(modbase) == 0L] <- NA_character_
         cdata <- DataFrame(sample = names(readGroups),
                            modbase = unlist(modbase),
                            n_reads = lengths(readGroups))
@@ -107,7 +115,9 @@ regroupReads <- function(se, readGroups) {
         df <- make_zero_col_DFrame(nrow = nrow(se))
         for (nm in names(mat)) {
             tmp <- mat[[nm]]
-            colnames(tmp) <- paste0(nm, "-", colnames(tmp))
+            if (length(colnames(tmp)) != 0) {
+                colnames(tmp) <- paste0(nm, "-", colnames(tmp))
+            }
             df[[nm]] <- tmp
         }
         df
@@ -122,17 +132,26 @@ regroupReads <- function(se, readGroups) {
                 lapply(setNames(names(readGroups), names(readGroups)),
                        function(nm) {
                            tmp2 <- tmp[readGroups[[nm]], , drop = FALSE]
-                           rownames(tmp2) <- paste0(nm, "-", rownames(tmp2))
+                           if (length(rownames(tmp2)) != 0) {
+                               rownames(tmp2) <- paste0(nm, "-", rownames(tmp2))
+                           }
                            tmp2
                        }))
         } else if (is(colData(se)[[rlc]][[1]], "IRangesList")) {
             irl <- do.call(c, unname(colData(se)[[rlc]]))
-            cdata[[rlc]] <- lapply(setNames(names(readGroups), names(readGroups)),
-                                   function(nm) {
-                                       tmp2 <- irl[readGroups[[nm]]]
-                                       names(tmp2) <- paste0(nm, "-", names(tmp2))
-                                       tmp2
-                                   })
+            cdata[[rlc]] <- lapply(
+                setNames(names(readGroups), names(readGroups)),
+                function(nm) {
+                    if (identical(length(readGroups[[nm]]), 0L)) {
+                        tmp2 <- setNames(list(IRangesList()), nm)
+                    } else {
+                        tmp2 <- irl[readGroups[[nm]]]
+                        if (length(names(tmp2)) != 0) {
+                            names(tmp2) <- paste0(nm, "-", names(tmp2))
+                        }
+                    }
+                    tmp2
+                })
         }
     }
 
@@ -170,7 +189,8 @@ regroupReads <- function(se, readGroups) {
 #'
 #' @importFrom SummarizedExperiment colData
 #' @importFrom cli cli_abort
-regroupReadsByColData <- function(se, colNames, withinSample = FALSE) {
+regroupReadsByColData <- function(se, colNames, withinSample = FALSE,
+                                  prune = TRUE) {
     checkSEValidity(se, verbose = FALSE)
     rlAssays <- getReadLevelAssayNames(se)
     if (length(rlAssays) == 0) {
@@ -184,14 +204,18 @@ regroupReadsByColData <- function(se, colNames, withinSample = FALSE) {
 
     # generate read groups
     if (withinSample) {
-        readGroups <- split(x = readInfo$read,
-                            f = apply(readInfo[, c("sample",
-                                                   make.names(colNames)), drop = FALSE],
+        keep <- rowSums(!is.na(readInfo[, c("sample",
+                                            make.names(colNames)), drop = FALSE])) > 0
+        readGroups <- split(x = readInfo[keep, "read"],
+                            f = apply(readInfo[keep, c("sample",
+                                                       make.names(colNames)), drop = FALSE],
                                       1, paste, collapse = "-"))
     } else {
-        readGroups <- split(x = readInfo$read,
-                            f = apply(readInfo[, make.names(colNames), drop = FALSE],
+        keep <- rowSums(!is.na(readInfo[, make.names(colNames), drop = FALSE])) > 0
+        readGroups <- split(x = readInfo[keep, "read"],
+                            f = apply(readInfo[keep, make.names(colNames), drop = FALSE],
                                       1, paste, collapse = "-"))
     }
-    regroupReads(se = se, readGroups = readGroups)
+    regroupReads(se = se, readGroups = lapply(readGroups, function(x) x[!is.na(x)]),
+                 prune = prune)
 }
