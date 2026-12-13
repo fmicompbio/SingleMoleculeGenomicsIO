@@ -69,6 +69,9 @@ annotateReadSegments <- function(se, irlList, name) {
                 missingReads)
             irlList[[i]] <- c(irlList[[i]], missingIR)
         }
+        if (length(irlList[[i]]) == 0) {
+            names(irlList[[i]]) <- character(0)
+        }
         irlList[[i]] <- irlList[[i]][colnames(assay(se, rla[1])[[i]])]
     }
 
