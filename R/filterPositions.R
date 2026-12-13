@@ -237,7 +237,7 @@
 #'     \code{assayNameNA} assay.
 #' @param prune A logical scalar indicating whether to remove samples for
 #'     which no reads are retained (only applicable if \code{removeAllNAReads}
-#'     is \code{TRUE}.
+#'     is \code{TRUE}).
 #'
 #' @author Charlotte Soneson
 #' @export

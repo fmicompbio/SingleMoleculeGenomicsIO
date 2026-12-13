@@ -74,7 +74,7 @@ with no observed values. The filtering will be performed using the
 
 \item{prune}{A logical scalar indicating whether to remove samples for
 which no reads are retained (only applicable if \code{removeAllNAReads}
-is \code{TRUE}.}
+is \code{TRUE}).}
 }
 \value{
 A filtered \code{SummarizedExperiment}.
