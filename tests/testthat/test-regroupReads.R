@@ -10,8 +10,22 @@ test_that("read regrouping works", {
                      variantPositions = GPos(seqnames = "chr1",
                                              pos = c(6940000, 6940500)),
                      BPPARAM = BiocParallel::SerialParam())
+    # same bam files, non-overlapping region
+    expect_warning(
+        se_chr2 <- readModBam(bamfiles = modbamfiles, regions = "chr2:6940000-6955000",
+                              modbase = "a", verbose = FALSE,
+                              sampleAnnot = data.frame(sample = c("s1", "s2"),
+                                                       group = c("g1", "g1")),
+                              variantPositions = GPos(seqnames = "chr1",
+                                                      pos = c(6940000, 6940500)),
+                              BPPARAM = BiocParallel::SerialParam()),
+        "combined objects have no sequence levels in common")
+
     expect_warning(expect_warning(
         se <- addReadStats(se, name = "QC", BPPARAM = BiocParallel::SerialParam()),
+        "Too few points"), "Too few points")
+    expect_warning(expect_warning(
+        se_chr2 <- addReadStats(se_chr2, name = "QC", BPPARAM = BiocParallel::SerialParam()),
         "Too few points"), "Too few points")
     segs <- list(s1 = IRanges::IRangesList(
         "s1-233e48a7-f379-4dcf-9270-958231125563" = IRanges::IRanges(
@@ -134,6 +148,20 @@ test_that("read regrouping works", {
     sere4 <- regroupReadsByColData(se0, colNames = "readInfo:ref_strand",
                                    withinSample = TRUE, prune = FALSE)
     expect_identical(dim(sere4), c(nrow(se0), 2L))
+
+    # no reads, no positions
+    sere1 <- regroupReadsByColData(se_chr2, colNames = "group",
+                                   withinSample = FALSE, prune = FALSE)
+    expect_identical(dim(sere1), c(nrow(se_chr2), 1L))
+    sere2 <- regroupReadsByColData(se_chr2, colNames = "group",
+                                   withinSample = FALSE, prune = TRUE)
+    expect_identical(dim(sere2), c(nrow(se_chr2), 0L))
+    sere3 <- regroupReadsByColData(se_chr2, colNames = "readInfo:ref_strand",
+                                   withinSample = FALSE, prune = FALSE)
+    expect_identical(dim(sere3), c(nrow(se_chr2), 0L))
+    sere4 <- regroupReadsByColData(se_chr2, colNames = "readInfo:ref_strand",
+                                   withinSample = TRUE, prune = FALSE)
+    expect_identical(dim(sere4), c(nrow(se_chr2), 2L))
 
     # one sample without reads
     se0 <- subsetReads(se = se, reads = colnames(assay(se)[[2]]), prune = FALSE) # no reads in s1

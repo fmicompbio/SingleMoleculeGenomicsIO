@@ -291,12 +291,18 @@ test_that("filterPositions works", {
                  ".filters. must be of class .character.")
     expect_error(filterPositions(se = se, filters = "error"),
                  "must be one of")
+    expect_error(filterPositions(se = se, removeAllNAReads = "true"),
+                 ".removeAllNAReads. must be of class .logical.")
+    expect_error(filterPositions(se = se, removeAllNAReads = TRUE,
+                                 prune = "false"),
+                 ".prune. must be of class .logical.")
 
     sefilt <- filterPositions(se, c("sequenceContext", "coverage",
                                     "repeated.positions", "all.na"),
                               minCov = 5, sequenceContext = "TAG")
     expect_gte(min(rowSums(assay(sefilt, "Nvalid"))), 5L)
     expect_identical(nrow(sefilt), 251L)
+    expect_identical(ncol(sefilt), 2L)
     expect_true(all(as.character(rowData(sefilt)$sequenceContext) %in% c("TAG")))
     expect_identical(anyDuplicated(paste0(seqnames(rowRanges(sefilt)), ":",
                                           pos(rowRanges(sefilt)))), 0L)
@@ -316,6 +322,7 @@ test_that("filterPositions works", {
     sefilt <- filterPositions(se, c("sequenceContext"),
                               sequenceContext = "ATG")
     expect_identical(nrow(sefilt), 8L)
+    expect_identical(ncol(sefilt), 2L)
     expect_true(all(as.character(rowData(sefilt)$sequenceContext) %in% c("ATG")))
     expect_identical(ncol(assay(sefilt, "mod_prob")$s1), 7L)
     expect_identical(colnames(assay(sefilt, "mod_prob")$s1),
@@ -327,5 +334,53 @@ test_that("filterPositions works", {
                      colnames(assay(se, "mod_prob")$s2)[c(2, 4, 6, 7, 8)])
     expect_equal(colSums(is_nonna(assay(sefilt, "mod_prob")$s2)), c(1, 1, 1, 2, 3),
                  ignore_attr = TRUE)
+
+    ## Don't filter out reads that are NA in all positions
+    sefilt2 <- filterPositions(se, c("sequenceContext"),
+                              sequenceContext = "ATG", removeAllNAReads = FALSE)
+    expect_identical(nrow(sefilt2), 8L)
+    expect_identical(ncol(sefilt2), 2L)
+    expect_true(all(as.character(rowData(sefilt2)$sequenceContext) %in% c("ATG")))
+    expect_identical(ncol(assay(sefilt2, "mod_prob")$s1), 10L)
+    expect_identical(colnames(assay(sefilt2, "mod_prob")$s1),
+                     colnames(assay(se, "mod_prob")$s1))
+    expect_equal(colSums(is_nonna(assay(sefilt2, "mod_prob")$s1)),
+                 c(1, 0, 1, 0, 1, 1, 1, 1, 1, 0),
+                 ignore_attr = TRUE)
+    expect_identical(ncol(assay(sefilt2, "mod_prob")$s2), 10L)
+    expect_identical(colnames(assay(sefilt2, "mod_prob")$s2),
+                     colnames(assay(se, "mod_prob")$s2))
+    expect_equal(colSums(is_nonna(assay(sefilt2, "mod_prob")$s2)),
+                 c(0, 1, 0, 1, 0, 1, 2, 3, 0, 0),
+                 ignore_attr = TRUE)
+
+    ## Don't filter out reads that are NA in all positions (only one sample left), prune
+    sefilt2 <- filterPositions(se, c("sequenceContext"),
+                               sequenceContext = "ATC", removeAllNAReads = TRUE,
+                               prune = TRUE)
+    expect_identical(nrow(sefilt2), 1L)
+    expect_identical(ncol(sefilt2), 1L)
+    expect_true(all(as.character(rowData(sefilt2)$sequenceContext) %in% c("ATC")))
+    expect_identical(ncol(assay(sefilt2, "mod_prob")$s1), 1L)
+    expect_identical(colnames(assay(sefilt2, "mod_prob")$s1),
+                     colnames(assay(se, "mod_prob")$s1)[7])
+    expect_equal(colSums(is_nonna(assay(sefilt2, "mod_prob")$s1)), 1,
+                 ignore_attr = TRUE)
+
+    ## Don't filter out reads that are NA in all positions (only one sample left), don't prune
+    sefilt2 <- filterPositions(se, c("sequenceContext"),
+                               sequenceContext = "ATC", removeAllNAReads = TRUE,
+                               prune = FALSE)
+    expect_identical(nrow(sefilt2), 1L)
+    expect_identical(ncol(sefilt2), 2L)
+    expect_true(all(as.character(rowData(sefilt2)$sequenceContext) %in% c("ATC")))
+    expect_identical(ncol(assay(sefilt2, "mod_prob")$s1), 1L)
+    expect_identical(colnames(assay(sefilt2, "mod_prob")$s1),
+                     colnames(assay(se, "mod_prob")$s1)[7])
+    expect_equal(colSums(is_nonna(assay(sefilt2, "mod_prob")$s1)), 1,
+                 ignore_attr = TRUE)
+    expect_identical(ncol(assay(sefilt2, "mod_prob")$s2), 0L)
+    expect_identical(colnames(assay(sefilt2, "mod_prob")$s2),
+                     character(0))
 })
 

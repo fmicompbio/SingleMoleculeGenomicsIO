@@ -377,13 +377,15 @@ readModBam <- function(bamfiles,
                 x$read_df$aligned_fraction <- x$read_df$aligned_length / x$read_df$read_length
                 readdfL[[nm]] <- DataFrame(x$read_df)
             } else {
-                modmat[[nm]] <- NaArray(dim = c(length(gpos), 0), type = "double")
+                modmat[[nm]] <- NaArray(dim = c(length(gpos), 0), type = "double",
+                                        dimnames = list(NULL, character(0)))
                 readdfL[[nm]] <- DataFrame(qscore = numeric(0),
                                            read_length = integer(0),
                                            aligned_length = integer(0),
                                            variant_label = character(0),
                                            ref_strand = character(0),
-                                           aligned_fraction = numeric(0))
+                                           aligned_fraction = numeric(0),
+                                           row.names = character(0))
             }
         }
     } else {
