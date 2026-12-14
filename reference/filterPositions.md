@@ -18,7 +18,9 @@ filterPositions(
   regions = NULL,
   seqinfo = NULL,
   assayNameAmbig = "Nvalid",
-  assayNameNA = getReadLevelAssayNames(se)[1]
+  assayNameNA = getReadLevelAssayNames(se)[1],
+  removeAllNAReads = TRUE,
+  prune = TRUE
 )
 ```
 
@@ -92,6 +94,17 @@ filterPositions(
   filtering out positions with NA values across all reads. This should
   be a read level assay, or `NULL` if no read level assay exists or no
   such filtering should be performed.
+
+- removeAllNAReads:
+
+  A logical scalar, indicating whether to perform a final read-filtering
+  step after the position filters, removing reads with no observed
+  values. The filtering will be performed using the `assayNameNA` assay.
+
+- prune:
+
+  A logical scalar indicating whether to remove samples for which no
+  reads are retained (only applicable if `removeAllNAReads` is `TRUE`).
 
 ## Value
 

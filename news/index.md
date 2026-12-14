@@ -4,6 +4,7 @@
 
 - Fix parsing of modification tags for bam entries containing
   modification calls on both strands (e.g. SAMOSA)
+- Add arguments `removeAllNAReads` and `prune` to `filterPositions`
 
 ## SingleMoleculeGenomicsIO 0.1.9
 

@@ -128,13 +128,13 @@ se <- readModBam(bamfiles = modbamfiles,
                  BPPARAM = SerialParam())
 #> ℹ extracting base modifications from modBAM files
 #> ℹ finding unique genomic positions...
-#> ✔ finding unique genomic positions... [64ms]
+#> ✔ finding unique genomic positions... [84ms]
 #> 
 #> ℹ collapsed 17739 positions to 7967 unique ones
-#> ✔ collapsed 17739 positions to 7967 unique ones [19ms]
+#> ✔ collapsed 17739 positions to 7967 unique ones [22ms]
 #> 
 #> ℹ extracting sequence contexts
-#> ✔ extracting sequence contexts [615ms]
+#> ✔ extracting sequence contexts [758ms]
 #> 
 se
 #> class: RangedSummarizedExperiment 
@@ -559,14 +559,12 @@ se_summary2 <- readModBam(bamfiles = modbamfiles,
                           verbose = TRUE, 
                           BPPARAM = SerialParam())
 #> ℹ extracting base modifications from modBAM files
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]
 #> ℹ finding unique genomic positions...
-#> ✔ finding unique genomic positions... [32ms]
+#> ✔ finding unique genomic positions... [42ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ collapsed 11211 positions to 7967 unique ones
-#> ✔ collapsed 11211 positions to 7967 unique ones [52ms]
+#> ℹ collapsed 11211 positions to 7967 unique ones
+#> ✔ collapsed 11211 positions to 7967 unique ones [69ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]
 se_summary2
 #> class: RangedSummarizedExperiment 
 #> dim: 7967 2 
@@ -655,23 +653,22 @@ se_sample <- readModBam(bamfiles = modbamfiles,
                         verbose = TRUE, 
                         BPPARAM = SerialParam(RNGseed = 1327828L))
 #> ℹ extracting base modifications from modBAM files
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ opening input file /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_1_10reads.bam using 1 thread
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ sampling alignments with probability 0.5
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ reading alignments
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ removed 150 unaligned (e.g. soft-masked) of 13136 called bases
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ read 5 alignments
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ opening input file /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_2_10reads.bam using 1 thread
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ sampling alignments with probability 0.5
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ reading alignments
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ removed 1165 unaligned (e.g. soft-masked) of 20091 called bases
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ read 7 alignments
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ finding unique genomic positions...
-#> ✔ finding unique genomic positions... [27ms]
+#> ℹ opening input file /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_1_10reads.bam using 1 thread
+#> ℹ sampling alignments with probability 0.5
+#> ℹ reading alignments
+#> ℹ removed 150 unaligned (e.g. soft-masked) of 13136 called bases
+#> ℹ read 5 alignments
+#> ℹ opening input file /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_2_10reads.bam using 1 thread
+#> ℹ sampling alignments with probability 0.5
+#> ℹ reading alignments
+#> ℹ removed 1165 unaligned (e.g. soft-masked) of 20091 called bases
+#> ℹ read 7 alignments
+#> ℹ finding unique genomic positions...
+#> ✔ finding unique genomic positions... [42ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ collapsed 31912 positions to 7238 unique ones
-#> ✔ collapsed 31912 positions to 7238 unique ones [363ms]
+#> ℹ collapsed 31912 positions to 7238 unique ones
+#> ✔ collapsed 31912 positions to 7238 unique ones [484ms]
 #> 
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]
 se_sample$n_reads
 #> [1] 5 7
 ```
@@ -1101,16 +1098,15 @@ res <- filterReadsModBam(infiles = modbamfile,
                          BPPARAM = BiocParallel::SerialParam(),
                          verbose = TRUE)
 #> ℹ start filtering of /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_1_10reads.bam using 1 thread
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ merging 1 filtered chunks
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]ℹ done filtering: retained 8 of 10 records (80%)
-#> ⠙ 0.000 Mio. genomic positions processed (0.000 Mio./s) [394ms]
+#> ℹ merging 1 filtered chunks
+#> ℹ done filtering: retained 8 of 10 records (80%)
 res
 #>   sample
 #> 1     s1
 #>                                                                                infile
 #> 1 /Users/runner/work/_temp/Library/SingleMoleculeGenomicsIO/extdata/6mA_1_10reads.bam
 #>                                                                             outfile
-#> 1 /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T//RtmpdKityl/filed30e14b8783f.bam
+#> 1 /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T//RtmpHPoZQs/fileaa5651c35808.bam
 #>   total retained filtered_unmapped filtered_secondary filtered_supplementary
 #> 1    10        8                 0                  0                      0
 #>   filtered_minReadLength filtered_minAlignedLength filtered_minAlignedFraction
@@ -1326,15 +1322,15 @@ sp
 sessioninfo::session_info()
 #> ─ Session info ───────────────────────────────────────────────────────────────
 #>  setting  value
-#>  version  R Under development (unstable) (2026-12-10 r91052)
-#>  os       macOS Tahoe 26.7.2
+#>  version  R Under development (unstable) (2026-12-13 r91079)
+#>  os       macOS Tahoe 26.7.3
 #>  system   aarch64, darwin23
 #>  ui       X11
 #>  language en
 #>  collate  en_US.UTF-8
 #>  ctype    en_US.UTF-8
 #>  tz       UTC
-#>  date     2026-12-11
+#>  date     2026-12-14
 #>  pandoc   3.8.3 @ /usr/local/bin/ (via rmarkdown)
 #>  quarto   NA
 #> 
@@ -1355,7 +1351,7 @@ sessioninfo::session_info()
 #>  cli                        3.6.6      2026-04-09 [1] CRAN (R 4.6.0)
 #>  codetools                  0.2-20     2024-03-31 [2] CRAN (R 4.7.0)
 #>  crayon                     1.5.3      2024-06-20 [1] CRAN (R 4.6.0)
-#>  curl                       8.2.0      2026-11-23 [1] RSPM (R 4.7.0)
+#>  curl                       8.3.0      2026-12-11 [1] RSPM (R 4.7.0)
 #>  data.table                 1.18.6.1   2026-08-24 [1] CRAN (R 4.6.1)
 #>  DelayedArray               0.41.0     2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
 #>  desc                       1.4.3      2023-12-10 [1] CRAN (R 4.6.0)
@@ -1410,7 +1406,7 @@ sessioninfo::session_info()
 #>  scales                     1.4.0      2025-04-24 [1] CRAN (R 4.6.0)
 #>  Seqinfo                  * 1.5.0      2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
 #>  sessioninfo                1.2.4      2026-06-04 [1] CRAN (R 4.6.0)
-#>  SingleMoleculeGenomicsIO * 0.1.10     2026-12-11 [1] Bioconductor
+#>  SingleMoleculeGenomicsIO * 0.1.10     2026-12-14 [1] Bioconductor
 #>  SparseArray              * 1.15.0     2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
 #>  SummarizedExperiment     * 1.45.0     2026-11-23 [1] Bioconductor 3.25 (R 4.7.0)
 #>  systemfonts                1.3.6      2026-12-10 [1] RSPM (R 4.7.0)
