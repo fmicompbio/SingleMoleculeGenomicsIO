@@ -129,4 +129,27 @@ test_that("validity checks work", {
         SummarizedExperiment::assay(rme1, "mod_prob")[[1]][, sample.int(N, N)]
     expect_error(checkSEValidity(rme1),
                  "Mismatching reads for assay mod_prob and test, sample s1_5mC")
+
+    ## read-level colData column that is a list of IRangesList (no rownames)
+    rme1 <- rme_withreads
+    rme1$fp <- lapply(SummarizedExperiment::assay(rme1, "mod_prob"), function(a) {
+        IRanges::IRangesList(setNames(
+            lapply(seq_len(ncol(a)), function(i) IRanges::IRanges(i, width = 1)),
+            colnames(a)))
+    })
+    metadata(rme1)$readLevelData$colDataColumns <-
+        c(metadata(rme1)$readLevelData$colDataColumns, "fp")
+    expect_null(checkSEValidity(rme1))
+    rme2 <- rme1
+    rme2$fp[[1]] <- rev(rme2$fp[[1]])
+    expect_error(checkSEValidity(rme2),
+                 "Mismatching reads for assay mod_prob and colData column fp, sample s1_5mC")
+    rme2 <- rme1
+    rme2$fp[[2]] <- rme2$fp[[2]][1:2]
+    expect_error(checkSEValidity(rme2),
+                 "Mismatching reads for assay mod_prob and colData column fp, sample s2_5mC")
+    rme2 <- rme1
+    rme2$fp[[1]] <- unname(rme2$fp[[1]])
+    expect_error(checkSEValidity(rme2),
+                 "Mismatching reads for assay mod_prob and colData column fp, sample s1_5mC")
 })

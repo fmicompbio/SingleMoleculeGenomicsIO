@@ -55,7 +55,7 @@ getReadLevelAssayNames <- function(se) {
 #'
 #' @importFrom SummarizedExperiment colData
 #' @importFrom BiocGenerics colnames
-#' @importFrom S4Vectors metadata
+#' @importFrom S4Vectors metadata ROWNAMES
 getReadLevelColDataNames <- function(se) {
     .assertVector(x = se, type = "SummarizedExperiment")
     intersect(metadata(se)$readLevelData$colDataColumns,
@@ -91,7 +91,7 @@ getReadNamesBySample <- function(se) {
         readsBySample <- lapply(assay(se, rlAssays[1]), colnames)
         attr(readsBySample, "source") <- paste0("assay ", rlAssays[1])
     } else if (length(rlColNames) > 0) {
-        readsBySample <- lapply(colData(se)[[rlColNames[1]]], rownames)
+        readsBySample <- lapply(colData(se)[[rlColNames[1]]], ROWNAMES)
         attr(readsBySample, "source") <- paste0("colData column ", rlColNames[1])
     } else {
         cli_abort("{.arg se} does not contain any read-level assays or colData columns")
@@ -120,7 +120,7 @@ getReadNamesBySample <- function(se) {
 #' @importFrom SummarizedExperiment colData assayNames assay
 #' @importFrom BiocGenerics nrow
 #' @importFrom cli cli_abort
-#' @importFrom S4Vectors metadata
+#' @importFrom S4Vectors metadata ROWNAMES
 #'
 #' @examples
 #' library(GenomicRanges)
@@ -176,7 +176,7 @@ checkSEValidity <- function(se, verbose = FALSE) {
         for (an in rlAssays) {
             .message("Comparing {attr(refReads, 'source')} and colnames of {an}")
             for (sn in colnames(se)) {
-                if (!all(colnames(assay(se, an)[[sn]]) == refReads[[sn]])) {
+                if (!.sameReadNames(colnames(assay(se, an)[[sn]]), refReads[[sn]])) {
                     cli_abort(paste0(
                         "Mismatching reads for {attr(refReads, 'source')} and ",
                         "{an}, sample {sn}"))
@@ -186,7 +186,7 @@ checkSEValidity <- function(se, verbose = FALSE) {
         for (cn in getReadLevelColDataNames(se)) {
             .message("Comparing {attr(refReads, 'source')} and rownames of {cn}")
             for (sn in colnames(se)) {
-                if (!all(rownames(se[[cn]][[sn]]) == refReads[[sn]])) {
+                if (!.sameReadNames(ROWNAMES(se[[cn]][[sn]]), refReads[[sn]])) {
                     cli_abort(paste0(
                         "Mismatching reads for {attr(refReads, 'source')} and ",
                          "colData column {cn}, sample {sn}"))
@@ -194,4 +194,13 @@ checkSEValidity <- function(se, verbose = FALSE) {
             }
         }
     }
+}
+
+# Compare read names (same number and order). Unlike all(x == y), this does not
+# recycle vectors of different lengths, and it fails if a non-empty input has
+# no names (e.g. NULL names of a list).
+#' @noRd
+#' @keywords internal
+.sameReadNames <- function(x, y) {
+    length(x) == length(y) && all(x == y)
 }
